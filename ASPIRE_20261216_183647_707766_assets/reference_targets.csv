@@ -1,0 +1,9 @@
+Supplied hypothetical target,Value
+Instructional accuracy,94.2%
+Personalization relevance,92.6%
+Misconception detection F1,0.91
+Knowledge grounding,96.1%
+Hallucination: conventional → ASPIRE,18.4% → 3.2%
+Leakage: conventional → ASPIRE,12.6% → 0.8%
+Assessment: pre → post,64.5% → 82.3%
+Maximum group disparity,14.2 → 4.1 percentage points

@@ -1,0 +1,125 @@
+{
+  "design": {
+    "seed": 42,
+    "learner_count": 1000,
+    "event_count": 20000,
+    "positive_label_count": 2578,
+    "flagged_count": 1417,
+    "mean_mismatch": 0.08935633056612044,
+    "positive_mismatch_count": 8791
+  },
+  "cooccurrence_and_counts": {
+    "Conventional LLM": {
+      "correct": 16029,
+      "hallucinated": 3745,
+      "cooccurring": 3009,
+      "cooccurring_pct": 15.045,
+      "leaked": 170,
+      "true_positive": 1873,
+      "false_positive": 2390,
+      "false_negative": 705,
+      "true_negative": 15032
+    },
+    "RAG tutoring": {
+      "correct": 17676,
+      "hallucinated": 1518,
+      "cooccurring": 1333,
+      "cooccurring_pct": 6.665,
+      "leaked": 134,
+      "true_positive": 2069,
+      "false_positive": 1680,
+      "false_negative": 509,
+      "true_negative": 15742
+    },
+    "Adaptive without governance": {
+      "correct": 18146,
+      "hallucinated": 1744,
+      "cooccurring": 1573,
+      "cooccurring_pct": 7.865,
+      "leaked": 124,
+      "true_positive": 2254,
+      "false_positive": 1238,
+      "false_negative": 324,
+      "true_negative": 16184
+    },
+    "Proposed RAIPE": {
+      "correct": 19014,
+      "hallucinated": 648,
+      "cooccurring": 620,
+      "cooccurring_pct": 3.1,
+      "leaked": 10,
+      "true_positive": 2394,
+      "false_positive": 577,
+      "false_negative": 184,
+      "true_negative": 16845
+    }
+  },
+  "review_flag_module_ids": {
+    "0.2": [],
+    "0.175": [
+      10
+    ],
+    "0.15": [
+      8,
+      9,
+      10
+    ],
+    "0.125": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "0.1": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "score_parameter_sensitivity": {
+    "gain=8,penalty=6": {
+      "post_mean": 69.30176528187454,
+      "gain_mean": 6.048337436105151,
+      "post_gap": 12.115335646900348
+    },
+    "gain=8,penalty=0.8": {
+      "post_mean": 71.24396528187455,
+      "gain_mean": 7.99053743610515,
+      "post_gap": 6.9153356469003455
+    },
+    "gain=18,penalty=6": {
+      "post_mean": 79.52281997684413,
+      "gain_mean": 16.26939213107475,
+      "post_gap": 10.231159183929975
+    },
+    "gain=18,penalty=0.8": {
+      "post_mean": 81.46399137573279,
+      "gain_mean": 18.210563529963405,
+      "post_gap": 5.031159183929972
+    }
+  },
+  "accuracy_parameter_sensitivity": {
+    "intercept=0.81,adaptivity=0": {
+      "expected_pct": 80.10643669433881,
+      "realized_pct": 80.145
+    },
+    "intercept=0.81,adaptivity=0.1": {
+      "expected_pct": 81.00000000000003,
+      "realized_pct": 81.07
+    },
+    "intercept=0.95,adaptivity=0": {
+      "expected_pct": 94.10643669433881,
+      "realized_pct": 94.195
+    },
+    "intercept=0.95,adaptivity=0.1": {
+      "expected_pct": 95.0,
+      "realized_pct": 95.07
+    }
+  }
+}

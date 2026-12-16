@@ -1,0 +1,20 @@
+{
+  "sensitive_count": 1417,
+  "misconception_count": 2578,
+  "learners": 1000,
+  "mean_mismatch": 0.08935633056612044,
+  "mean_abs_distance": 0.2183859054551208,
+  "min_interactions": 7,
+  "max_interactions": 33,
+  "reference_cells_matched": {
+    "metrics": 60,
+    "cohorts": 84,
+    "modules": 50
+  },
+  "seed_42_module_flags": 0,
+  "equal_parameter_max_difference": 0.0,
+  "notebook_sha256": "49377c8a18444c40ea8a469f93d924a230b5e65319e157f02a60a2fdf8106d8a",
+  "report_sha256": "b99e02c08bd13499700e93592c937dd0b7e60a4779a21a28dee50532b93b57ef",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3"
+}

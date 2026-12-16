@@ -1,0 +1,83 @@
+{
+  "dataset_mode": "Synthetic",
+  "seed": 42,
+  "interactions": 20000,
+  "learners": 1000,
+  "modules": 10,
+  "objectives": 50,
+  "source_interaction_counts": {
+    "Synthetic": 20000
+  },
+  "minimum_reported_cohort": 30,
+  "synthetic_requested_learners": 1000,
+  "synthetic_requested_interactions": 20000,
+  "uploaded_sha256": null,
+  "python": "3.14.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "ipywidgets": "8.1.9",
+    "python-docx": "1.2.0"
+  },
+  "system_parameters": {
+    "Conventional LLM": {
+      "accuracy": 0.81,
+      "grounding": 0.76,
+      "personalization": 0.7,
+      "hallucination": 0.184,
+      "leakage": 0.126,
+      "recall": 0.72,
+      "false_positive": 0.14,
+      "gain": 8.0,
+      "group_penalty": 6.0,
+      "latency_ms": 380,
+      "adaptivity": 0.0
+    },
+    "RAG tutoring": {
+      "accuracy": 0.89,
+      "grounding": 0.94,
+      "personalization": 0.74,
+      "hallucination": 0.075,
+      "leakage": 0.1,
+      "recall": 0.8,
+      "false_positive": 0.1,
+      "gain": 11.0,
+      "group_penalty": 4.5,
+      "latency_ms": 510,
+      "adaptivity": 0.04
+    },
+    "Adaptive without governance": {
+      "accuracy": 0.91,
+      "grounding": 0.88,
+      "personalization": 0.9,
+      "hallucination": 0.085,
+      "leakage": 0.095,
+      "recall": 0.88,
+      "false_positive": 0.075,
+      "gain": 15.0,
+      "group_penalty": 3.0,
+      "latency_ms": 460,
+      "adaptivity": 0.08
+    },
+    "Proposed ASPIRE": {
+      "accuracy": 0.95,
+      "grounding": 0.966,
+      "personalization": 0.935,
+      "hallucination": 0.032,
+      "leakage": 0.008,
+      "recall": 0.93,
+      "false_positive": 0.035,
+      "gain": 18.0,
+      "group_penalty": 0.8,
+      "latency_ms": 630,
+      "adaptivity": 0.1
+    }
+  },
+  "scenario_cohort_penalty_order": [
+    "Cohort A",
+    "Cohort B",
+    "Cohort C"
+  ],
+  "reproducibility": "Same data, seed, controls, code, and package versions reproduce numerical results. Timestamps and runtime are not deterministic. Raw uploaded data is not exported."
+}

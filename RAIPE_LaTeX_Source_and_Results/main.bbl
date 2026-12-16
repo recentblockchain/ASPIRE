@@ -1,0 +1,93 @@
+\begin{thebibliography}{10}
+
+\bibitem{vanleeuwen2020}
+A.~van Leeuwen and N.~Rummel, ``{Comparing Teachers’ Use of Mirroring and
+  Advising Dashboards},'' in {\em Proceedings of the Tenth International
+  Conference on Learning Analytics \& Knowledge}, pp.~26--34, 2020.
+\newblock \href{https://doi.org/10.1145/3375462.3375471}{doi:
+  10.1145/3375462.3375471}.
+
+\bibitem{maurya2025}
+K.~K. Maurya, K.~A. Srivatsa, K.~Petukhova, and E.~Kochmar, ``{Unifying AI
+  Tutor Evaluation: An Evaluation Taxonomy for Pedagogical Ability Assessment
+  of LLM-Powered AI Tutors},'' in {\em Proceedings of NAACL 2025: Human
+  Language Technologies (Volume 1: Long Papers)}, pp.~1234--1251, 2025.
+\newblock \href{https://doi.org/10.18653/v1/2025.naacl-long.57}{doi:
+  10.18653/v1/2025.naacl-long.57}.
+
+\bibitem{lewis2020}
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal,
+  H.~K{\"u}ttler, M.~Lewis, W.-t. Yih, T.~Rockt{\"a}schel, S.~Riedel, and
+  D.~Kiela, ``{Retrieval-Augmented Generation for Knowledge-Intensive NLP
+  Tasks},'' in {\em Advances in Neural Information Processing Systems},
+  vol.~33, 2020.
+\newblock
+  \href{https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}{Publisher
+  record}.
+
+\bibitem{saadfalcon2024}
+J.~Saad-Falcon, O.~Khattab, C.~Potts, and M.~Zaharia, ``{ARES: An Automated
+  Evaluation Framework for Retrieval-Augmented Generation Systems},'' in {\em
+  Proceedings of NAACL 2024: Human Language Technologies (Volume 1: Long
+  Papers)}, pp.~338--354, 2024.
+\newblock \href{https://doi.org/10.18653/v1/2024.naacl-long.20}{doi:
+  10.18653/v1/2024.naacl-long.20}.
+
+\bibitem{holstein2018}
+K.~Holstein, G.~Hong, M.~Tegene, B.~M. McLaren, and V.~Aleven, ``{The Classroom
+  as a Dashboard: Co-designing Wearable Cognitive Augmentation for K-12
+  Teachers},'' in {\em Proceedings of the 8th International Conference on
+  Learning Analytics and Knowledge}, pp.~79--88, 2018.
+\newblock \href{https://doi.org/10.1145/3170358.3170377}{doi:
+  10.1145/3170358.3170377}.
+
+\bibitem{kulik2016}
+J.~A. Kulik and J.~D. Fletcher, ``{Effectiveness of Intelligent Tutoring
+  Systems: A Meta-Analytic Review},'' {\em Review of Educational Research},
+  vol.~86, no.~1, pp.~42--78, 2016.
+\newblock \href{https://doi.org/10.3102/0034654315581420}{doi:
+  10.3102/0034654315581420}.
+
+\bibitem{kestin2025}
+G.~Kestin, K.~Miller, A.~Klales, T.~Milbourne, and G.~Ponti, ``{AI tutoring
+  outperforms in-class active learning: an RCT introducing a novel
+  research-based design in an authentic educational setting},'' {\em Scientific
+  Reports}, vol.~15, p.~17458, 2025.
+\newblock \href{https://doi.org/10.1038/s41598-025-97652-6}{doi:
+  10.1038/s41598-025-97652-6}.
+
+\bibitem{bastani2025}
+H.~Bastani, O.~Bastani, A.~Sungu, H.~Ge, {\"O}.~Kabakc{\i}, and R.~Mariman,
+  ``{Generative AI without guardrails can harm learning: Evidence from high
+  school mathematics},'' {\em Proceedings of the National Academy of Sciences},
+  vol.~122, no.~26, p.~e2422633122, 2025.
+\newblock \href{https://doi.org/10.1073/pnas.2422633122}{doi:
+  10.1073/pnas.2422633122}.
+
+\bibitem{pardo2014}
+A.~Pardo and G.~Siemens, ``{Ethical and privacy principles for learning
+  analytics},'' {\em British Journal of Educational Technology}, vol.~45,
+  no.~3, pp.~438--450, 2014.
+\newblock \href{https://doi.org/10.1111/bjet.12152}{doi: 10.1111/bjet.12152}.
+
+\bibitem{baker2022}
+R.~S. Baker and A.~Hawn, ``{Algorithmic Bias in Education},'' {\em
+  International Journal of Artificial Intelligence in Education}, vol.~32,
+  no.~4, pp.~1052--1092, 2022.
+\newblock \href{https://doi.org/10.1007/s40593-021-00285-9}{doi:
+  10.1007/s40593-021-00285-9}.
+
+\bibitem{morris2019}
+T.~P. Morris, I.~R. White, and M.~J. Crowther, ``{Using simulation studies to
+  evaluate statistical methods},'' {\em Statistics in Medicine}, vol.~38,
+  no.~11, pp.~2074--2102, 2019.
+\newblock \href{https://doi.org/10.1002/sim.8086}{doi: 10.1002/sim.8086}.
+
+\bibitem{glasserman1992}
+P.~Glasserman and D.~D. Yao, ``{Some Guidelines and Guarantees for Common
+  Random Numbers},'' {\em Management Science}, vol.~38, no.~6, pp.~884--908,
+  1992.
+\newblock \href{https://doi.org/10.1287/mnsc.38.6.884}{doi:
+  10.1287/mnsc.38.6.884}.
+
+\end{thebibliography}

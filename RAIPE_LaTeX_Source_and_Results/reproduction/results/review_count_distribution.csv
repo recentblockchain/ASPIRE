@@ -1,0 +1,5 @@
+rule,populations,populations_with_0_modules,populations_with_1_modules,populations_with_2_modules,populations_with_3_modules,total_alerts,mean_alerts_per_population
+reference_17_5,200,0,25,160,15,390,1.95
+reference_20,200,39,147,14,0,175,0.875
+detector_20,200,0,92,107,1,309,1.545
+reference_22_5,200,190,10,0,0,10,0.05

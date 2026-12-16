@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2535" height="1690" viewBox="0 0 2535 1690">
+  <title>RAIPE system architecture</title>
+  <desc>Synthetic population generation supplies matched scenario simulation and generator reference labels. Reference labels feed a simulated RAIPE detector and, independently, a deterministic module review rule. The simulator supplies module size and RAIPE accuracy to the rule. The rule produces paired instructor review lists for comparison over 200 fresh populations.</desc>
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0f9f91"/>
+    </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#bc821b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #1e293b; }
+      .phase { stroke-width: 2; stroke-dasharray: 8 5; }
+      .phase-title { font-size: 27px; font-weight: 700; text-anchor: middle; }
+      .body { font-size: 24px; text-anchor: middle; }
+      .note { font-size: 20px; fill: #475569; text-anchor: middle; }
+      .side-title { font-size: 26px; font-weight: 700; text-anchor: middle; }
+      .side-body { font-size: 22px; text-anchor: middle; }
+      .edge-label { font-size: 21px; font-weight: 600; }
+      .main-flow { fill: none; stroke: #475569; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-slate); }
+      .side-flow { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-slate); }
+      .reference-flow { fill: none; stroke: #0f9f91; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-teal); }
+      .prediction-flow { fill: none; stroke: #bc821b; stroke-width: 3.5; stroke-linecap: round; marker-end: url(#arrow-ochre); }
+    </style>
+  </defs>
+
+  <rect x="817" y="35" width="900" height="72" rx="8" fill="#368bc1"/>
+  <text x="1267" y="82" font-size="37" font-weight="700" text-anchor="middle" style="fill:#ffffff">RAIPE system architecture</text>
+
+  <!-- Connectors occupy the open channels between phase bands and side cards. -->
+  <path d="M808 225 H707" class="reference-flow"/>
+  <path d="M1265 317 V363" class="main-flow"/>
+  <path d="M1719 445 H1848" class="side-flow"/>
+  <path d="M695 240 H755 V765 H808" class="reference-flow"/>
+  <path d="M1719 550 H1790 V1075 H1722" class="main-flow"/>
+  <path d="M175 312 V1100 H808" class="reference-flow"/>
+  <path d="M1265 852 V948" class="prediction-flow"/>
+  <path d="M1265 1277 V1333" class="main-flow"/>
+  <path d="M1265 1467 V1523" class="main-flow"/>
+
+  <text x="274" y="647" class="edge-label" style="fill:#087f74">Simulated detection errors</text>
+  <text x="1850" y="817" class="edge-label" style="fill:#475569">
+    <tspan x="1850">Module size and</tspan>
+    <tspan x="1850" dy="29">RAIPE accuracy</tspan>
+  </text>
+  <text x="233" y="1067" class="edge-label" style="fill:#087f74">Reference-positive share</text>
+  <text x="1310" y="911" class="edge-label" style="fill:#986611">Predicted-positive share</text>
+
+  <g id="population-phase">
+    <rect x="820" y="145" width="890" height="160" rx="11" fill="#f0f8ff" stroke="#368bc1" class="phase"/>
+    <rect x="845" y="160" width="840" height="43" rx="4" fill="#d4ebf8" stroke="#9fc9e2"/>
+    <text x="1265" y="190" class="phase-title">01 · Synthetic population generator</text>
+    <rect x="845" y="216" width="840" height="70" rx="6" fill="#ffffff" stroke="#adc9dd" stroke-width="1.5"/>
+    <text x="1265" y="259" class="body">— 1,000 learners · 20,000 interactions · 10 modules</text>
+  </g>
+
+  <g id="reference-labels">
+    <rect x="95" y="170" width="600" height="130" rx="7" fill="#e0f2f1" stroke="#4db6ac" stroke-width="2"/>
+    <rect x="111" y="185" width="568" height="39" rx="4" fill="#14b8a6"/>
+    <text x="395" y="213" class="side-title" style="fill:#ffffff">Generator reference labels</text>
+    <text x="395" y="258" class="side-body">— Cutoffs: 17.5%, 20%, 22.5%</text>
+    <text x="395" y="285" font-size="18" text-anchor="middle" style="fill:#476663">Contained in the input records</text>
+  </g>
+
+  <g id="simulation-phase">
+    <rect x="820" y="375" width="890" height="215" rx="11" fill="#f4faf4" stroke="#70ad47" class="phase"/>
+    <rect x="845" y="390" width="840" height="43" rx="4" fill="#d8ebd0" stroke="#a5ca91"/>
+    <text x="1265" y="420" class="phase-title">02 · Matched scenario simulation</text>
+    <rect x="845" y="447" width="840" height="61" rx="6" fill="#ffffff" stroke="#b7d4ab" stroke-width="1.5"/>
+    <text x="1265" y="485" font-size="23" text-anchor="middle">— Conventional · retrieval-augmented · adaptive · RAIPE</text>
+    <text x="1265" y="543" class="note">Shared simulator evaluates all four parameterized scenarios</text>
+    <text x="1265" y="572" class="note">against the same interactions and random draws.</text>
+  </g>
+
+  <g id="scenario-summaries">
+    <rect x="1860" y="385" width="540" height="185" rx="7" fill="#e8edf1" stroke="#94a3b8" stroke-width="1.8"/>
+    <rect x="1876" y="400" width="508" height="41" rx="4" fill="#d6e0e8"/>
+    <text x="2130" y="429" class="side-title">Scenario summaries</text>
+    <text x="2130" y="476" class="side-body">
+      <tspan x="2130">— Accuracy, disclosure per</tspan>
+      <tspan x="2130" dy="29">sensitive input, cohort score gaps</tspan>
+      <tspan x="2130" dy="29">and modeled latency</tspan>
+    </text>
+  </g>
+
+  <g id="detector-phase">
+    <rect x="820" y="690" width="890" height="150" rx="11" fill="#fffaf0" stroke="#d99b50" class="phase"/>
+    <rect x="845" y="705" width="840" height="43" rx="4" fill="#fbe8c8" stroke="#e5b46c"/>
+    <text x="1265" y="735" class="phase-title">03 · Simulated RAIPE detector</text>
+    <rect x="845" y="761" width="840" height="62" rx="6" fill="#fff2d2" stroke="#c58a19" stroke-width="1.6"/>
+    <text x="1265" y="800" font-size="23" text-anchor="middle">— 93% recall · 3.5% false-positive rate; Cutoff: 20%</text>
+  </g>
+
+  <g id="review-phase">
+    <rect x="820" y="960" width="890" height="305" rx="11" fill="#f8f0ff" stroke="#9b59b6" class="phase"/>
+    <rect x="845" y="975" width="840" height="43" rx="4" fill="#ecdbf4" stroke="#c3a0d2"/>
+    <text x="1265" y="1005" class="phase-title">04 · Deterministic module review rule</text>
+    <rect x="845" y="1032" width="840" height="91" rx="6" fill="#e8edf1" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="1265" y="1068" font-size="23" text-anchor="middle">
+      <tspan x="1265">— At least 30 interactions required;</tspan>
+      <tspan x="1265" dy="32">Flag if accuracy &lt; 90% OR positive share &gt; cutoff</tspan>
+    </text>
+    <text x="1265" y="1160" class="note">
+      <tspan x="1265">The common rule runs separately for each chosen label source, using its</tspan>
+      <tspan x="1265" dy="27">positive share, module sample size, and shared RAIPE accuracy.</tspan>
+      <tspan x="1265" dy="27">Only the proposed RAIPE scenario supplies detector predictions and</tspan>
+      <tspan x="1265" dy="27">accuracy values for the two paired candidate lists.</tspan>
+    </text>
+  </g>
+
+  <g id="review-lists-phase">
+    <rect x="820" y="1345" width="890" height="110" rx="11" fill="#f8fafc" stroke="#8193a5" class="phase"/>
+    <rect x="845" y="1359" width="840" height="41" rx="4" fill="#e2e8f0" stroke="#b6c4d0"/>
+    <text x="1265" y="1388" class="phase-title">05 · Paired instructor review lists</text>
+    <text x="1265" y="1431" class="body">— Modules flagged under each label source</text>
+  </g>
+
+  <g id="comparison-phase">
+    <rect x="820" y="1535" width="890" height="115" rx="11" fill="#f4faf4" stroke="#70ad47" stroke-width="2"/>
+    <rect x="845" y="1549" width="840" height="42" rx="4" fill="#d8ebd0" stroke="#a5ca91"/>
+    <text x="1265" y="1579" class="phase-title">06 · Comparison over 200 fresh populations</text>
+    <text x="1265" y="1625" font-size="23" text-anchor="middle">— Flag frequency by module and number of modules per list</text>
+  </g>
+</svg>

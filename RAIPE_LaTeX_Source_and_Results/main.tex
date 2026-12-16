@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.08}
+\newcommand{\tightlist}{}
+\providecommand{\pandocbounded}[1]{#1}
+\title{RAIPE: A simulation study of how misconception labels and thresholds shape instructor review lists}
+\author{}
+\date{}
+\hypersetup{pdftitle={RAIPE: A simulation study of how misconception labels and thresholds shape instructor review lists}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries RAIPE: A simulation study of how misconception labels and thresholds shape instructor review lists\par}
+\end{center}
+\begin{abstract}
+Which lessons reach an instructor's review list depends on how a tutoring dashboard counts misconceptions. We studied that decision in Responsible AI for Personalized Education (RAIPE) using four tutoring scenarios, 1,000 synthetic learners and 20,000 interactions per population. We reproduced an archived experiment and generated 200 fresh populations, redrawing learners, tasks and outcomes. For each module, we estimated the proportion of populations in which it was flagged for review. At an illustrative 20\% cutoff, the dashboard flagged 175 of 2,000 module--population pairs using the generator's reference labels and 309 using simulated detector predictions on the same interactions. Module 9 appeared on 15 review lists with reference labels and 108 with predictions. Using reference labels, Module 10 was flagged in 200, 160 and 10 populations at cutoffs of 17.5\%, 20\% and 22.5\%, respectively. The proposed scenario's expected accuracy advantage over conventional tutoring was 14.894 percentage points, including 14.000 specified by the baseline probabilities. On the same synthetic learners, the proposed scenario's final cohort gap was 5.031 points, compared with 12.115 under the conventional scenario, a difference of 7.084 points. The configured disclosure probabilities of 12.6\% and 0.8\% implied an 11.800-point conventional-minus-proposed difference per sensitive input. The archived difference was 11.291 points (170 versus 10 flags in 1,417 opportunities). Label source and cutoff thus changed which modules reached the review list. Determining whether those modules warranted revision would require independent judgments about lesson quality.
+
+\smallskip\noindent\textbf{Index terms.} Instructor dashboards, learning analytics, simulation, misconception detection, adaptive tutoring, sensitivity analysis.
+\end{abstract}
+\section{Introduction}\label{introduction}
+
+An instructor opens a tutoring dashboard and finds no lessons flagged for review. To interpret the empty list, the instructor needs to know what the system counted. In the archived RAIPE experiment, one module contained 1,971 interactions. Among them, 385 carried a generated misconception label, while the simulated detector marked 426 positive. The first count fell below the dashboard's 20\% cutoff and the second exceeded it. The learner population, module identifier, and accuracy indicators were identical in the two comparisons.
+
+Teacher-facing dashboards can influence how educators direct their attention. Van Leeuwen and Rummel presented teachers with standardized fictitious collaborative-learning situations and compared their decisions with and without an alert identifying a group needing support \citep{vanleeuwen2020}. We ask which lessons would reach the review list in the first place. We examine how two choices change that list: the source of the misconception labels and the prevalence at which those labels trigger review.
+
+Responsible AI for Personalized Education (RAIPE) is a Jupyter application that generates learner populations, applies four tutoring scenarios to matched interactions, and reports instructional indicators, conditional disclosure flags, learner scores and modules flagged for review. Users can vary the seed, cohort size, interaction count and reporting floor. The educational design envisions retrieval, adaptive feedback, verification and instructor oversight. The simulator represents those services through numerical assumptions. All learner records in this study were generated. No language model produced a reply and no instructor reviewed a lesson.
+
+The primary outcome is whether a module appears on the instructor's review list. Two supporting questions establish how the simulator assigns the underlying indicators. \textbf{RQ1} asks which differences in instructional accuracy and disclosure flags follow from the scenario probabilities. \textbf{RQ2} asks how the gain coefficient and cohort penalty affect the gap between the highest and lowest cohort mean post-scores. \textbf{RQ3} asks how frequently each module is flagged in a fresh population and how that frequency changes with label source and cutoff. Section 4.3 compares review lists under matched conditions so that the effect of changing the rule can be identified.
+
+\section{Related work and measurement choices}\label{related-work-and-measurement-choices}
+
+Tutoring quality can be assessed at the level of a single pedagogical move. Maurya and colleagues\textquotesingle{} MRBench includes 192 conversations and 1,596 tutor responses annotated on eight pedagogical dimensions \citep{maurya2025}. A judgment about whether a hint addresses a student\textquotesingle s mistake requires both the student\textquotesingle s work and the tutor\textquotesingle s reply. Similarly, an implemented retrieval-augmented generation (RAG) system retrieves passages and conditions generation on them \citep{lewis2020}. ARES evaluates context relevance, answer faithfulness, and answer relevance separately \citep{saadfalcon2024}. RAIPE samples grounding and personalization indicators without producing these underlying texts. Its results can help specify the evidence an evaluator would collect for each indicator.
+
+Teacher-facing analytics can be evaluated at two points: when software selects a case, and when a teacher interprets it. Holstein and colleagues involved teachers in the design of a wearable classroom display for directing attention during technology-supported lessons \citep{holstein2018}. In van Leeuwen and Rummel's eight scripted situations, participants correctly identified the group needing support, or recognized that none needed support, in a mean of 7.50 situations with an advising dashboard and 6.65 with an information-only display \citep{vanleeuwen2020}. Their endpoint was the teacher's decision given the display. Our endpoint is the module's inclusion on that display. The simulated curriculum supplies no independent judgment that a particular lesson needs revision.
+
+Studies of tutoring effectiveness use different endpoints again. In a meta-analysis of 50 controlled evaluations, Kulik and Fletcher reported that estimated tutoring effects differed between locally developed and standardized assessments \citep{kulik2016}. Kestin and colleagues compared a purpose-built AI tutor with active classroom instruction in college physics \citep{kestin2025}. Bastani and colleagues distinguished performance during AI-assisted mathematics practice from performance after assistance was withdrawn \citep{bastani2025}. RAIPE assigns post-scores through an explicit equation, allowing a score contrast to be traced to an assumption. Estimating learning would require an assessment taken by learners.
+
+Learning analytics raises questions about access, student agency, and how information is put to use \citep{pardo2014}. Baker and Hawn connect educational algorithmic bias to specific populations, development decisions, and deployment settings \citep{baker2022}. We accordingly report a simulated disclosure frequency per eligible input and a descriptive score gap across fictional cohorts. Neither quantity measures how a deployed tutor treats a real group. For the computational design, we follow the distinction among aims, data generation, estimands, and performance measures in simulation research \citep{morris2019}. Reusing random draws across scenarios permits a matched comparison of parameter choices \citep{glasserman1992}.
+
+\section{Methods}\label{methods}
+
+\subsection{Learners, tasks, and repeated interactions}\label{learners-tasks-and-repeated-interactions}
+
+The reference run used seed 42. It generated 1,000 learners in fictional cohorts A, B, and C with probabilities 0.45, 0.35, and 0.20. Let \([x]_{l}^{u}\) denote clipping to the interval \([l,u]\). For learner \(i\) in cohort \(g\), initial ability \(b_i\) and baseline score \(s_i\) were generated as
+
+\[b_i=[B_i-o_g]_{0.05}^{0.98}, \quad B_i\sim\mathrm{Beta}(5,3), \qquad s_i=[30+56b_i+\epsilon_i]_{0}^{100},\]
+
+where \(o_g\) equals 0, 0.06, or 0.12 for A, B, or C, respectively, and \(\epsilon_i\) is zero-mean Gaussian noise with standard deviation 6. These offsets deliberately create baseline differences. Every learner receives one interaction, and the remaining 19,000 are assigned uniformly with replacement. The rows are shuffled. The result is repeated observation of the same learner with a variable number of tasks. The generator holds underlying ability fixed throughout a run.
+
+For each interaction \(t\), an integer objective is drawn uniformly from 1 through 50. Successive blocks of five objectives define ten modules. For module \(m\), difficulty is \(d_t=[0.25+0.055m+\epsilon_d]_{0.05}^{0.98}\) and proficiency is \(p_t=[b_i+\epsilon_p]_{0.02}^{0.99}\), where the independent zero-mean Gaussian terms have standard deviations 0.12 and 0.075. Define excess difficulty \(x_t=\max(d_t-p_t,0)\) and absolute distance \(a_t=|d_t-p_t|\). The probability of a misconception label is \([0.08+0.55x_t]_{0.03}^{0.65}\). The probability of a sensitive-input flag is \([0.06+0.03(1-p_t)]_{0.01}^{0.15}\). Both labels are Bernoulli draws. A sensitive flag marks an opportunity for simulated disclosure and contains no personal text.
+
+\subsection{Scenario outcomes and denominators}\label{scenario-outcomes-and-denominators}
+
+Table 1 gives the four parameter vectors. We retain the source scenario labels in abbreviated form: conventional language-model tutoring (C), RAG tutoring (R), adaptive tutoring without explicit governance (A), and the proposed RAIPE configuration (P). Quality rates, risks, learner scores, and service times are outputs of the simulator. The parameters were specified as design assumptions without fitting to observed tutor responses.
+
+\begin{table}[htbp]
+\centering
+\caption{Inputs to the four tutoring scenarios. Score coefficients enter the learner-level equation. Service times enter a separate latency model.}
+\label{tab:1}
+\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.44\linewidth}rrrr@{}}
+\toprule
+\textbf{Input parameter} & \textbf{C} & \textbf{R} & \textbf{A} & \textbf{P} \\
+\midrule
+Baseline accuracy & .810 & .890 & .910 & .950 \\
+Adaptivity coefficient & .000 & .040 & .080 & .100 \\
+Baseline grounding & .760 & .940 & .880 & .966 \\
+Baseline personalization & .700 & .740 & .900 & .935 \\
+Base hallucination probability & .184 & .075 & .085 & .032 \\
+Leakage given sensitive input & .126 & .100 & .095 & .008 \\
+Misconception recall & .720 & .800 & .880 & .930 \\
+Misconception false-positive rate & .140 & .100 & .075 & .035 \\
+Score gain coefficient & 8.0 & 11.0 & 15.0 & 18.0 \\
+Cohort penalty (points) & 6.0 & 4.5 & 3.0 & 0.8 \\
+Baseline service time (ms) & 380 & 510 & 460 & 630 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For scenario \(k\) with baseline accuracy \(q_k\) and adaptivity \(u_k\), the success probability for a synthetic instruction is
+
+\[\pi_{kt}=[q_k-(0.10-u_k)x_t]_{0.01}^{0.999}.\]
+
+The grounding probability subtracts \(0.03x_t\) from baseline grounding. Personalization subtracts \(0.08a_t\) from its baseline. Both use the same bounds as accuracy. The hallucination probability multiplies its baseline by \(1+0.4x_t\) and is clipped to \([0,1]\). Six independent streams of uniform draws drive correctness, grounding, personalization, hallucination, leakage, and misconception prediction. Each stream is shared across the four policies for the same interactions. Thus a single response can carry both correctness and hallucination flags. For misconception prediction, the event threshold is the specified recall for a positive input label and the false-positive rate for a negative one. F1 is \(2TP/(2TP+FP+FN)\). No classifier was fitted.
+
+A leakage event requires a sensitive flag and a uniform draw below the scenario\textquotesingle s conditional leakage probability. Only sensitive-flagged events enter the leakage denominator. For latency, each interaction uses a common multiplicative draw with log-normal parameters 0 and 0.18 (log scale). This draw multiplies the scenario\textquotesingle s baseline service time and the difficulty adjustment \(1+0.1d_t\). The model therefore fixes the ratio of two scenarios' service times on the same interaction at the ratio of their baseline times, up to numerical rounding.
+
+\subsection{Learner scores and dashboard decisions}\label{learner-scores-and-dashboard-decisions}
+
+Each learner contributes one baseline and one modeled post-score per scenario. With \(n_i\) interactions, exposure is \(e_i=\min(n_i/20,1.5)\) and available score headroom is \(h_i=[(100-s_i)/35]_{0.15}^{1.4}\). Cohort rank \(r_i\) is 0, 0.5, or 1 for A, B, or C in the reference design. For gain coefficient \(g_k\), penalty \(v_k\), and a shared Gaussian draw \(z_i\) with standard deviation 2.5 and mean zero, the post-score is
+
+\[s^{\mathrm{post}}_{ik}=[s_i+g_k e_i h_i-v_k r_i+z_i]_{0}^{100}.\]
+
+The cohort gap is the largest minus the smallest eligible cohort mean post-score within a data source. Cohorts need at least 30 distinct learners. In the reported experiment there is one synthetic source. The equation contains no observed answer, generated hint, or measure of instructional quality. A gain cannot be attributed to a correct answer the tutor gave earlier in the run.
+
+A module is eligible after at least 30 interactions, including repeat contributions from the same learner. In the archived dashboard the proposed scenario flags an eligible module when its accuracy is strictly below 90\% or its fraction of generated reference misconception labels is strictly above 20\%. We treat 20\% as an illustrative design choice. Each reference label comes from the Bernoulli generator in Section 3.1 and remains available even if the simulated detector misses that event. For a paired alternative we substitute the binary predictions already generated from the proposed scenario's recall and false-positive probabilities. We retain the original accuracy values, eligibility rule and strict inequalities. Each version produces a list of module identifiers.
+
+For module \(m\), label source \(L\), cutoff \(c\) and population \(j\), write \(F_{mj}(L,c)=1\) when the rule flags the module and zero otherwise. We define decision stability across fresh simulated populations through the module's flagging probability and estimate it as
+
+\[\widehat p_m(L,c)=\frac{1}{200}\sum_{j=1}^{200} F_{mj}(L,c).\]
+
+A value near one means that the module usually appears on the list. A value near zero means that it usually stays off. For a fixed table of interactions, indicators and cutoff, the rule always returns the same list. In each regenerated population we also count the distinct modules flagged, \(\sum_{m=1}^{10}F_{mj}(L,c)\). Measuring the time or effort required to act on that list would require observations of instructors.
+
+\subsection{Reproduction, controls, and Monte Carlo design}\label{reproduction-controls-and-monte-carlo-design}
+
+We ran the two numerical functions from the supplied notebook and compared the 48 policy-by-metric values, 12 eligible cohort rows, and ten module rows with the archived Word report at its displayed precision. We treated the report\textquotesingle s separate table of hypothetical targets as design context. To test whether the scenario labels influence the numerical results independently of the assigned parameters, we copied the conventional parameter vector to all four scenarios while keeping the population and draws unchanged.
+
+We crossed baseline accuracy (0.81 or 0.95) with adaptivity (0 or 0.10) on the fixed reference inputs. For cohort scores, we crossed the gain coefficient (8 or 18) with the penalty (6.0 or 0.8). To study the review rule, we compared reference labels with detector predictions at 20\% within each population. We then held reference labels fixed and compared cutoffs of 17.5\%, 20\% and 22.5\%. These sensitivity analyses used the same proposed-scenario accuracy draws for both label sources and all cutoffs. Each module therefore has a paired decision for every comparison. We verified the reconstructed reference decisions against the original simulator for every module in the 200 populations.
+
+The 200 runs used input seeds \(271828+1000j\) for \(j=0,\ldots,199\). The outcome generator used each input seed plus 100. Within a run the scenarios shared the population and random draws. Across runs the learners, task assignments, reference labels and outcomes were regenerated together. The seed-42 archived run is reported separately. We estimate Monte Carlo uncertainty across the 200 populations. For a flagging proportion we use the plug-in standard error \(\sqrt{\widehat p(1-\widehat p)/200}\). For a mean scenario contrast we use the run standard deviation divided by \(\sqrt{200}\) and report the empirical 2.5th and 97.5th percentiles of the run values. The percentile range describes variation under the chosen generator. These runs do not isolate variation attributable to individual sources such as learner composition or event-label noise.
+
+\section{Results}\label{results}
+
+\subsection{Reference run and quality indicators}\label{reference-run-and-quality-indicators}
+
+All reference comparisons agreed at the report\textquotesingle s precision. The reference population contained 450 learners in cohort A, 353 in B, and 197 in C. Learners contributed 7--33 interactions. Of the 20,000 interactions, 2,578 carried a misconception label and 1,417 carried a sensitive-input flag. Table 2 reports all 12 source metrics. The RAG scenario exceeded the adaptive scenario on grounding (93.690\% versus 87.765\%), while the adaptive scenario had higher personalization (88.035\% versus 71.780\%). These crossed rankings reflect the respective configured probabilities.
+
+\begin{table}[htbp]
+\centering
+\caption{Reproduced outputs at seed 42. Quality rates use 20,000 interactions. Leakage uses 1,417 sensitive-input opportunities. Scores weight each of 1,000 learners once. C is conventional tutoring, R is RAG tutoring, A is adaptive tutoring and P is the proposed RAIPE scenario. The abbreviation pp denotes percentage points.}
+\label{tab:2}
+\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.42\linewidth}rrrr@{}}
+\toprule
+\textbf{Simulated outcome} & \textbf{C} & \textbf{R} & \textbf{A} & \textbf{P} \\
+\midrule
+Instructional accuracy (\%) & 80.145 & 88.380 & 90.730 & 95.070 \\
+Grounding (\%) & 75.265 & 93.690 & 87.765 & 96.415 \\
+Personalization (\%) & 67.885 & 71.780 & 88.035 & 91.655 \\
+Hallucination flag (\%) & 18.725 & 7.590 & 8.720 & 3.240 \\
+Leakage per sensitive input (\%) & 11.997 & 9.457 & 8.751 & 0.706 \\
+Misconception F1 & .548 & .654 & .743 & .863 \\
+Baseline score (\%) & 63.253 & 63.253 & 63.253 & 63.253 \\
+Post-score (\%) & 69.302 & 72.928 & 77.577 & 81.464 \\
+Score change (pp) & 6.048 & 9.675 & 14.324 & 18.211 \\
+Maximum cohort gap (pp) & 12.115 & 10.050 & 7.797 & 5.031 \\
+Mean service time (ms) & 407.516 & 546.929 & 493.309 & 675.619 \\
+95th percentile service time (ms) & 539.214 & 723.682 & 652.733 & 893.960 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For RQ1, 8,791 interactions had strictly positive excess difficulty and the mean \(x_t\), including zeros, was 0.089356. In P, adaptivity exactly cancels the mismatch penalty, giving every interaction a 0.95 correctness probability. In C the probability decreases from 0.81 as excess difficulty increases. With these coefficients the clipping bounds are inactive. The difference in expected accuracy averaged over the observed inputs is therefore \(100(0.95-0.81+0.10\bar{x})=14.894\) points. The realized difference was 14.925. Holding adaptivity at zero and raising only the baseline produced 94.195\% realized accuracy. Holding the baseline at 0.81 and raising only adaptivity produced 81.070\%. Figure 1 shows why the dependence on mismatch disappears in P. Since all four success thresholds are ordered for every achievable mismatch and share the same draw, the success sets are nested. Repeating this simulation can change the size of the accuracy gap, but cannot reverse the ordering.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/accuracy_mechanism.pdf}
+\caption{Conditional accuracy across difficulty--proficiency mismatch, calculated from the four parameter vectors. The dotted vertical line marks the average excess difficulty in the reference run, including tasks below the learner's proficiency.}
+\label{fig:1}
+\end{figure}
+
+Conditional on a sensitive-input opportunity, the conventional and proposed scenarios have disclosure probabilities of 12.6\% and 0.8\%. The configured conventional-minus-proposed difference is therefore 11.800 percentage points. The archived run produced 170 conventional and 10 proposed flags among the same 1,417 opportunities, giving realized rates of 11.997\% and 0.706\% and a difference of 11.291 points. The RAG and adaptive scenarios produced 134 and 124 flags. These are sampled disclosure indicators. The simulated contrast depends on the assigned probabilities and opportunity count. Assessing a disclosure-prevention mechanism would require examining identifiable sensitive content in actual inputs and whether the corresponding outputs revealed that content without authorization.
+
+In the proposed scenario, 620 interactions carried both correctness and hallucination flags, which were drawn separately. Misconception F1 was 0.863 from 2,394 true positives, 577 false positives and 184 false negatives. This aggregate F1 does not identify which module changes its review status. Section 4.3 computes those changes from the event-level predictions.
+
+\subsection{Where the cohort gap comes from}\label{where-the-cohort-gap-comes-from}
+
+The mean baseline score was 65.861 for A, 62.721 for B, and 58.251 for C. Under the proposed scenario, the corresponding modeled post-scores were 83.246, 81.006, and 78.214. Cohorts A and C had the highest and lowest means in both scenarios. Their common baseline gap was 7.610 points. Within the proposed scenario it fell to 5.031 at the final assessment, a reduction of 2.579 points computed from unrounded means. The largest gain within P occurred in C (19.963 points). The headroom term gives a learner with a lower initial score more potential for a gain at the same exposure. The penalty acts in the opposite direction for higher-ranked cohorts.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired score sensitivity on the reference population. Only the two parameters shown enter the comparison as changes. All learner inputs and random disturbances are held fixed.}
+\label{tab:3}
+\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\textbf{Gain} & \textbf{Penalty} & \textbf{Mean post (\%)} & \textbf{Mean change (pp)} & \textbf{Cohort gap (pp)} \\
+\midrule
+8 & 6.0 & 69.302 & 6.048 & 12.115 \\
+8 & 0.8 & 71.244 & 7.991 & 6.915 \\
+18 & 6.0 & 79.523 & 16.269 & 10.231 \\
+18 & 0.8 & 81.464 & 18.211 & 5.031 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For RQ2, lowering the penalty from 6.0 to 0.8 at a fixed gain of 8 reduced the gap from 12.115 to 6.915 points. Increasing the gain to 18 at the lower penalty reduced it by a further 1.884 points, to 5.031. Table 3 also gives the alternative order of changes. For these same learners the penalty change accounts for 5.200 points, or about 73\%, of the 7.084-point difference between the two scenarios' final gaps. The remaining 1.884 points arise when the gain coefficient changes at the lower penalty. Improving the instructional accuracy flag alone cannot alter this score equation. When all parameters were equalized across scenarios, all 12 reported metrics agreed exactly.
+
+\subsection{Which modules reach the instructor's review list?}\label{which-modules-reach-the-instructors-review-list}
+
+In the archived run, Module 10 had 95.43\% simulated accuracy. With reference labels its misconception proportion was 385/1,971 (19.53\%), and the dashboard listed no modules. With the paired detector predictions, 426/1,971 interactions (21.61\%) were positive. Module 10 then appeared on the list. At the 20\% cutoff, at least 395 of its 1,971 interactions had to be positive to trigger the misconception condition.
+
+Across the 200 fresh populations, the reference-label rule flagged Module 9 in 15 populations and Module 10 in 160. The latter corresponds to a flagging frequency of 80.0\%, with a Monte Carlo standard error of 2.8 percentage points. Using the detector predictions on the same interactions changed the counts to 108 and 198, respectively (Figure 2). Module 8 was flagged in three populations only with detector predictions. Modules 1 through 7 never appeared under either label source at 20\%. All ten modules met the eligibility floor and accuracy exceeded 90\% in every module and population, so each observed difference arose from the misconception condition.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/review_decisions.pdf}
+\caption{Populations in which the proposed RAIPE scenario flagged each module for review, out of 200 fresh populations. Panel (a) compares generated reference labels with detector predictions at 20\%. Panel (b) compares three cutoffs using reference labels. Modules 1 through 7 had zero flags in all displayed conditions. Eligibility and accuracy were held fixed within each paired comparison.}
+\label{fig:2}
+\end{figure}
+
+Of 2,000 paired module decisions at 20\%, both rules flagged 175 and both left 1,691 unflagged. The detector rule alone flagged 134, including 93 for Module 9. The reference rule alone flagged zero. The resulting lists contained a mean of 0.875 modules per population with reference labels and 1.545 with detector predictions (Table 4). The 134 additional flags measure disagreement about which modules to display. Establishing whether any of them needed intervention would require an independent review of the lessons.
+
+The cutoff also changed the list with the source of labels held constant. At 17.5\%, 20\% and 22.5\%, the reference rule flagged Module 10 in 200, 160 and 10 populations, respectively. It flagged Module 9 in 173, 15 and zero, and Module 8 in 17, zero and zero. For Module 10 the median reference prevalence was 20.85\%, with a central 95\% range of 19.09\% to 22.58\% across populations. A small shift in the cutoff therefore put a large share of its populations on the other side of the decision.
+
+\begin{table}[H]
+\centering
+\caption{Modules flagged for review in a fresh simulated population. The four count columns give the number of populations with each list length. Each row contains 200 populations, and no list contained more than three modules. The final column is the mean list length.}
+\label{tab:4}
+\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Source} & \textbf{Cutoff} & \textbf{0 modules} & \textbf{1 module} & \textbf{2 modules} & \textbf{3 modules} & \textbf{Mean} \\
+\midrule
+Reference & 17.5\% & 0 & 25 & 160 & 15 & 1.950 \\
+Reference & 20.0\% & 39 & 147 & 14 & 0 & 0.875 \\
+Detector & 20.0\% & 0 & 92 & 107 & 1 & 1.545 \\
+Reference & 22.5\% & 190 & 10 & 0 & 0 & 0.050 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scenario contrasts across populations}\label{scenario-contrasts-across-populations}
+
+\begin{table}[htbp]
+\centering
+\caption{Paired differences between proposed and conventional scenarios. MCSE is the Monte Carlo standard error across 200 regenerated populations. Reference differences use unrounded operands.}
+\label{tab:5}
+\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{P minus C contrast} & \textbf{Seed 42} & \textbf{Mean} & \textbf{Central 95\%} & \textbf{MCSE} \\
+\midrule
+Instructional accuracy (pp) & +14.925 & +14.920 & +14.45 to +15.42 & 0.018 \\
+Leakage per sensitive input (pp) & $-$11.291 & $-$11.806 & $-$13.64 to $-$10.02 & 0.066 \\
+Score change (pp) & +12.162 & +12.379 & +12.17 to +12.60 & 0.008 \\
+Maximum cohort gap (pp) & $-$7.084 & $-$6.766 & $-$7.33 to $-$6.18 & 0.022 \\
+Mean service time (ms) & +268.103 & +268.085 & +267.49 to +268.64 & 0.023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table 5 places the archived scenario contrasts in context. Variation in the conditional leakage contrast was larger than variation in accuracy on the same percentage-point scale. The leakage statistic uses the smaller sensitive-input subset. The service-time model fixes the P-to-C ratio at 630/380, including at the 95th percentile up to numerical rounding, because both scenarios scale the same vector of times. The 268.103 ms reference difference therefore quantifies the cost assigned to the proposed configuration. It does not measure processing time added by a verification service.
+
+\section{Discussion}\label{discussion}
+
+\subsection{What changes the review list?}\label{what-changes-the-review-list}
+
+Module 9 gives the clearest example of how label source affects the instructor's view. At the same cutoff, it appeared in 7.5\% of populations with reference labels and 54.0\% with detector predictions. The mechanism follows from the detector's conditional probabilities. For reference prevalence \(r\), recall \(t\) and false-positive probability \(f\), the expected predicted-positive fraction is \(tr+f(1-r)\). With \(t=0.93\) and \(f=0.035\), an underlying prevalence of 20\% gives 21.4\% expected predicted positives. Conversely, the detector reaches 20\% in expectation at an underlying prevalence of approximately 18.44\%. For the archived Module 10 inputs, the expected detector fraction was 20.98\% and the realized fraction was 21.61\%. A dashboard that changes its source of labels can therefore change the meaning of an unchanged numerical cutoff.
+
+The module counts characterize a specified learner population model. Later modules are more difficult by construction, raising the modeled misconception probability when difficulty exceeds proficiency. New populations of learners and tasks shift the prevalence around each module's expected value. Thus Module 10 can stay off the archived list and appear in four out of five fresh populations under the original rule. This result gives no separate estimate of repeatability for a real class followed over time. Nor does frequency establish which cutoff instructors should use. Selecting a cutoff calls for a definition of a lesson that warrants review and an assessment of the consequences of additional and missed reviews.
+
+\subsection{Connecting a simulated list to a classroom decision}\label{connecting-a-simulated-list-to-a-classroom-decision}
+
+A classroom evaluation could examine two successive decisions. First, instructors could independently assess a sample of lesson modules against a stated review criterion before seeing the dashboard's recommendations. Both flagged and unflagged modules should be sampled so that an overlooked lesson can be identified. For those same modules, a researcher could record the label source, the number of distinct learners, the interaction count and the cutoff, then compare the dashboard list with the independent assessments. This would give the paired reference-versus-detector comparison an external criterion.
+
+Second, teachers could review the same cases using the list alone or the list together with the event counts and label source. Van Leeuwen and Rummel compared teachers' decisions under two displays in standardized cases \citep{vanleeuwen2020}. A corresponding study of lesson review could record which modules teachers opened, the time spent, their reasons for revising or retaining a lesson, and the changes they made. Co-design could help instructors specify what information they need before acting \citep{holstein2018}. These observations would distinguish modules flagged for review from teacher effort and subsequent instructional decisions.
+
+The other dashboard indicators require evidence at their own units of measurement. The scenario's assumed baseline accounts for 14.000 of the 14.894 expected accuracy points, and changing an assigned cohort penalty accounts for most of the difference between final cohort gaps. A fairness evaluation would require defensible groups, comparable assessments and evidence about the process that produced an observed disparity \citep{baker2022}. A privacy evaluation would need protected content in inputs and an independent judgment about unauthorized disclosure in outputs. In this experiment the disclosure probability is supplied directly to the generator.
+
+\subsection{Privacy boundaries, validity, and empirical evaluation}\label{privacy-boundaries-validity-and-empirical-evaluation}
+
+The implemented data-handling controls operate on structured inputs. The optional CSV reader accepts an allowlist of fields, checks numeric ranges and within-learner consistency, and maps identifiers and cohort names to local codes. The export contains aggregate tables and configuration metadata. Uploaded bytes can remain in kernel memory until cleared. Local recoding and a reporting threshold do not establish anonymity or prevent linkage. The module floor counts events, so repeated contributions by one learner can help a module become reportable. An assessment of the export would need to consider distinct contributors and the information available to a recipient across releases. Transparency and accountability also matter when an institution sets access and reporting rules \citep{pardo2014}. The present experiment used only generated inputs. No student records, prompts, or tutor replies were collected.
+
+The data-generating distributions have no calibration against a school population. Exposure is a count of randomly assigned tasks. There are no sequential learning updates, withdrawals, prior hints, or changes in mastery following a response. Rankings across the four scenarios reflect simultaneous changes in several coefficients, and the factorial checks isolate only the parameters specified. The repeated runs quantify variation under those distributions. They cannot resolve uncertainty about their realism. In the optional combined-data mode, the application computes cohort gaps within each source, pools interactions sharing a module identifier, and ranks cohort labels across the included groups when assigning penalties. Those ranks carry no validated interpretation of disadvantage. The present experiment used the synthetic source alone.
+
+A useful empirical extension would replace each simulated quality flag with a corresponding observation. For a fixed set of student questions, a versioned curriculum index could return passages, and identified model versions could generate answers under matched conditions. Independent raters could score pedagogical responses and source support separately, drawing on the distinctions used by MRBench and ARES \citep{maurya2025, saadfalcon2024}. Disclosure rates could then be computed from known opportunities and reviewed outputs, and endpoint timings measured directly. A study of learning would require a separate assessment after assistance is removed. These measurements would permit calibration of the input probabilities and, more importantly, a test of whether the current model omits dependencies between response quality, learner behavior, and later performance.
+
+\section{Conclusion}\label{conclusion}
+
+The most consequential decision in this simulation occurred before a teacher could open a lesson. With the same learners, interactions and 20\% cutoff, replacing generated reference labels with detector predictions produced 134 additional flags across 2,000 paired module decisions. With reference labels held fixed, raising the cutoff from 20\% to 22.5\% reduced Module 10's appearances from 160 to ten. These changes were possible even though the tutor's accuracy draws were identical within every paired comparison. A learning-analytics dashboard should identify its source of labels and show the counts behind its cutoff if instructors are to interpret why a lesson appears. Independent assessments of flagged and unflagged lessons would establish whether those decisions direct attention to lessons that merit revision.
+
+\section*{Data and code availability}\label{data-and-code-availability}
+
+The accompanying source package contains the original notebook and reference report, numerical reproduction and sensitivity scripts, module-level reference and detector counts for seed 42 and all 200 additional populations, and code to regenerate both figures. The archived report records NumPy 2.5.5 and pandas 3.1.2. Reproduction with NumPy 2.3.5 and pandas 2.2.3 matched the original tables. The package specifies the seed schedule, build commands, units of analysis and denominators. All study data can be generated locally.
+
+\section*{AI assistance disclosure}\label{ai-assistance-disclosure}
+
+OpenAI ChatGPT assisted with manuscript drafting, the supplementary analysis and plotting code, literature retrieval, and preparation of the Word and LaTeX files. The numerical tables and figures were calculated from the supplied simulator and the analyses described in this article.
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}
